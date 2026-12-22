@@ -1,95 +1,216 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Deva Harshini — AI Engineering, Python development and AI workflow automation portfolio.">
-<title>Deva Harshini | AI Engineering Portfolio</title>
-<style>
-:root{--navy:#17263c;--ink:#253247;--muted:#64748b;--teal:#258b83;--pale:#eef5f5;--line:#e3eaf0;--white:#fff}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--ink);background:#f7f9fb;line-height:1.65}
-a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
-.wrap{width:min(1060px,92%);margin:auto}.nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
-.brand{font-weight:800;color:var(--navy);letter-spacing:.3px}.navlinks{display:flex;gap:22px;font-size:14px}.navlinks a{color:var(--muted)}
-.hero{padding:76px 0 66px;background:linear-gradient(135deg,#edf5f5,#f8f9fc 65%,#f4f0f8);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.eyebrow{color:var(--teal);font-weight:700;text-transform:uppercase;letter-spacing:2px;font-size:12px}
-h1{font-size:clamp(36px,6vw,58px);line-height:1.08;letter-spacing:-1.5px;color:var(--navy);margin:14px 0}
-.hero p{font-size:18px;color:#536174;max-width:720px}
-.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}.btn{display:inline-block;padding:11px 18px;border-radius:9px;font-weight:700;border:1px solid var(--teal)}.primary{background:var(--teal);color:white}.secondary{color:var(--teal);background:white}
-section{padding:54px 0}.section-title{font-size:26px;color:var(--navy);margin:0 0 8px}.intro{color:var(--muted);margin:0 0 24px}
-.about{max-width:820px}.chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}.chip{background:var(--pale);border:1px solid #d8e9e7;color:#286e69;padding:7px 12px;border-radius:30px;font-size:13px;font-weight:600}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.card{background:white;border:1px solid var(--line);border-radius:15px;padding:23px;box-shadow:0 8px 24px rgba(23,38,60,.04)}
-.card h3{color:var(--navy);margin:0 0 8px;font-size:19px}.card p{color:#586779;margin:8px 0}.meta{font-size:13px;color:var(--teal);font-weight:700}.status{display:inline-block;font-size:11px;padding:4px 9px;border-radius:20px;background:#fff6e6;color:#94651c;font-weight:700;margin-top:8px}
-.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.skill{padding:17px;background:white;border:1px solid var(--line);border-radius:12px}.skill strong{display:block;color:var(--navy);margin-bottom:5px}.skill span{font-size:14px;color:var(--muted)}
-.education{background:#fff;border:1px solid var(--line);border-radius:13px;padding:20px;max-width:760px}
-.contact{background:var(--navy);color:white;border-radius:18px;padding:34px}.contact h2{color:white}.contact p{color:#d4deea}.contact a{color:#9fe0d8}
-footer{padding:24px 0;color:var(--muted);font-size:13px;text-align:center}
-@media(max-width:700px){.nav{align-items:flex-start;gap:14px;flex-direction:column}.navlinks{gap:14px;flex-wrap:wrap}.grid,.skills{grid-template-columns:1fr}.hero{padding:54px 0}.hero p{font-size:16px}section{padding:40px 0}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio of ODIBOYINA DEVA HARSHINI, Computer Science Engineering student interested in AI and Full Stack Development.">
+  <title>ODIBOYINA DEVA HARSHINI | Portfolio</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --ink: #172338;
+      --muted: #607087;
+      --accent: #087f8c;
+      --accent2: #155e75;
+      --line: #dce5ee;
+      --soft: #e8f4f5;
+      --shadow: 0 12px 32px rgba(24, 47, 75, .08);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink);
+      font-family: Inter, "Segoe UI", Arial, sans-serif; line-height: 1.65;
+    }
+    a { color: var(--accent2); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { width: min(1100px, 91%); margin: auto; }
+    header {
+      background: linear-gradient(125deg, #10243d, #155e75);
+      color: white; padding: 64px 0 54px;
+    }
+    .hero { display: grid; grid-template-columns: 1fr; gap: 18px; }
+    .eyebrow { color: #a9e2e5; text-transform: uppercase; letter-spacing: 2px; font-size: .78rem; font-weight: 700; }
+    h1 { font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.12; margin: 10px 0; letter-spacing: -.8px; }
+    .tagline { font-size: clamp(1.05rem, 2vw, 1.3rem); color: #d9edf1; margin: 0 0 12px; }
+    .location { color: #c4dce5; margin: 0 0 18px; }
+    .contact { display: flex; flex-wrap: wrap; gap: 10px 20px; color: #edf7fa; font-size: .95rem; }
+    .contact a { color: #ffffff; }
+    nav { background: #fff; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 10; }
+    nav .container { display: flex; gap: 22px; overflow-x: auto; padding-top: 13px; padding-bottom: 13px; white-space: nowrap; }
+    nav a { color: #40536b; font-size: .9rem; font-weight: 650; }
+    main { padding: 34px 0 60px; }
+    section { margin: 0 0 22px; }
+    .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 26px; box-shadow: var(--shadow); }
+    h2 { margin: 0 0 16px; font-size: 1.35rem; letter-spacing: -.2px; }
+    h2:after { content: ""; display: block; width: 44px; height: 3px; background: var(--accent); border-radius: 5px; margin-top: 8px; }
+    h3 { margin: 0 0 5px; font-size: 1.04rem; }
+    p { margin: 7px 0; color: var(--muted); }
+    .meta { color: #738198; font-size: .9rem; }
+    .item { padding: 15px 0; border-bottom: 1px solid var(--line); }
+    .item:first-of-type { padding-top: 0; }
+    .item:last-child { border-bottom: 0; padding-bottom: 0; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .tile { background: #fbfdff; border: 1px solid var(--line); border-radius: 13px; padding: 17px; }
+    .tile p { margin-bottom: 0; }
+    .chips { display: flex; flex-wrap: wrap; gap: 9px; }
+    .chip { background: var(--soft); color: #155e75; border: 1px solid #d2e9eb; border-radius: 999px; padding: 6px 12px; font-size: .9rem; font-weight: 600; }
+    ul { color: var(--muted); padding-left: 20px; margin: 8px 0 0; }
+    li { margin: 5px 0; }
+    .footer { text-align: center; padding: 26px 0 38px; color: #718096; font-size: .9rem; }
+    .button { display: inline-block; background: #fff; color: #155e75; padding: 9px 15px; border-radius: 999px; font-weight: 700; margin: 5px 8px 0 0; }
+    @media (max-width: 700px) {
+      header { padding: 48px 0 40px; }
+      .grid { grid-template-columns: 1fr; }
+      .panel { padding: 21px; }
+      nav .container { gap: 16px; }
+    }
+  </style>
 </head>
 <body>
-<header class="wrap nav">
-  <a class="brand" href="#home">DEVA HARSHINI</a>
-  <nav class="navlinks"><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#contact">Contact</a></nav>
-</header>
-<main>
-<section class="hero" id="home"><div class="wrap">
-  <div class="eyebrow">Computer Science & Engineering · Final Year</div>
-  <h1>Building useful solutions<br>with AI and automation.</h1>
-  <p>I'm Deva Harshini, an aspiring AI Engineer interested in Python development, AI agents, workflow automation and practical applications that make everyday tasks easier.</p>
-  <div class="actions"><a class="btn primary" href="#projects">Explore Projects</a><a class="btn secondary" href="https://github.com/harshini-dev19" target="_blank" rel="noopener">GitHub Profile</a></div>
-</div></section>
+  <header id="top">
+    <div class="container hero">
+      <div>
+        <div class="eyebrow">Personal Portfolio</div>
+        <h1>ODIBOYINA DEVA HARSHINI</h1>
+        <p class="tagline">Computer Science Engineering Student | AI &amp; Full Stack Development Enthusiast</p>
+        <p class="location">Andhra Pradesh, India</p>
+        <div class="contact">
+          <a href="mailto:odevaharshini19@gmail.com">odevaharshini19@gmail.com</a>
+          <a href="tel:+918328356364">+91 8328356364</a>
+          <a href="https://github.com/harshini-dev19" target="_blank" rel="noopener">GitHub: github.com/harshini-dev19</a>
+          <a href="https://harshini-dev19.github.io/portfolio/" target="_blank" rel="noopener">Portfolio Website</a>
+        </div>
+      </div>
+    </div>
+  </header>
 
-<section id="about"><div class="wrap about">
-  <h2 class="section-title">About Me</h2>
-  <p class="intro">A final-year B.Tech Computer Science and Engineering student from Visakhapatnam, focused on learning by building. I enjoy exploring AI tools, connecting components into useful workflows and developing student-focused applications. I am seeking an opportunity to learn from experienced teams and contribute to real projects.</p>
-  <div class="chips"><span class="chip">AI Agents</span><span class="chip">Generative AI</span><span class="chip">Python</span><span class="chip">Workflow Automation</span><span class="chip">Problem Solving</span></div>
-</div></section>
+  <nav aria-label="Main navigation">
+    <div class="container">
+      <a href="#about">About</a><a href="#education">Education</a><a href="#skills">Skills</a>
+      <a href="#training">Training</a><a href="#projects">Projects</a><a href="#certifications">Certifications</a>
+      <a href="#activities">Activities</a><a href="#contact">Contact</a>
+    </div>
+  </nav>
 
-<section id="skills" style="background:#f0f4f7"><div class="wrap">
-  <h2 class="section-title">Technical Skills</h2><p class="intro">Tools and technologies used in my learning and projects.</p>
-  <div class="skills">
-    <div class="skill"><strong>Programming & Apps</strong><span>Python, Streamlit, HTML, CSS, JavaScript (foundational)</span></div>
-    <div class="skill"><strong>AI & Automation</strong><span>n8n, Ollama, AI Agent workflows, LLM integration, conversational memory</span></div>
-    <div class="skill"><strong>Data & Integration</strong><span>SQLite, API integration, SerpAPI</span></div>
-    <div class="skill"><strong>Developer Tools</strong><span>GitHub, VS Code</span></div>
-    <div class="skill"><strong>Creative Tools</strong><span>Canva, digital content creation</span></div>
-    <div class="skill"><strong>Learning Focus</strong><span>AI engineering, agentic workflows, application development</span></div>
-  </div>
-</div></section>
+  <main class="container">
+    <section id="about" class="panel">
+      <h2>Professional Summary</h2>
+      <p>Motivated fresher with practical industrial training experience in Full Stack Development and knowledge of Python, HTML, CSS, JavaScript, and AI technologies. A quick learner with good problem-solving and teamwork skills, seeking an opportunity to apply my skills and grow in the IT industry.</p>
+    </section>
 
-<section id="projects"><div class="wrap">
-  <h2 class="section-title">Selected Projects</h2><p class="intro">A selection of academic and personal work. Project status is stated transparently.</p>
-  <div class="grid">
-    <article class="card"><div class="meta">AI AGENT · n8n</div><h3>UniGuide AI Agent</h3>
-      <p>An AI-powered university assistance chatbot built with an n8n workflow. The flow connects incoming chat messages to an AI Agent, using Ollama as the language model, conversational memory and SerpAPI for search-based information retrieval.</p>
-      <p><b>Tools:</b> n8n, Ollama, AI Agent, conversational memory, SerpAPI.</p>
-      <a href="https://github.com/harshini-dev19/UniGuide-AI-Agent" target="_blank" rel="noopener">View project repository →</a>
-    </article>
-    <article class="card"><div class="meta">PERSONAL PROJECT · PYTHON</div><h3>StudentMate AI</h3>
-      <p>A student-support application in development, combining AI assistance with PDF learning support, quiz practice, study planning and progress tracking. Uses a local Ollama model for AI responses and SQLite for data storage.</p>
-      <p><b>Tools:</b> Python, Streamlit, Ollama, SQLite.</p>
-      <span class="status">Ongoing project</span>
-    </article>
-    <article class="card"><div class="meta">ACADEMIC PROJECT</div><h3>NH-SETU — Logistics & Goods Supply Platform</h3>
-      <p>An academic project concept for connecting drivers, brokers and administrators through a digital logistics platform, with areas such as load matching, trip lifecycle, verification and payment handling.</p>
-      <p><b>Note:</b> Add the exact technologies and implemented modules based on your team's actual work.</p>
-      <span class="status">Academic project</span>
-    </article>
-  </div>
-</div></section>
+    <section id="education" class="panel">
+      <h2>Education</h2>
+      <div class="item">
+        <h3>B.Tech – Computer Science and Engineering</h3>
+        <p>Visakha Institute of Engineering and Technology, Narava</p>
+        <div class="meta">2023–2027 · CGPA: 8.74</div>
+      </div>
+      <div class="item">
+        <h3>Intermediate – MPC</h3>
+        <p>Sri Chaitanya Junior College, Gajuwaka</p>
+        <div class="meta">2021–2023 · 69.8%</div>
+      </div>
+      <div class="item">
+        <h3>SSC</h3>
+        <p>Chalapathi High School, Gajuwaka</p>
+        <div class="meta">2021 · 98%</div>
+      </div>
+    </section>
 
-<section id="education" style="background:#f0f4f7"><div class="wrap">
-  <h2 class="section-title">Education</h2>
-  <div class="education"><b>B.Tech — Computer Science and Engineering</b><br>Visakha Institute of Engineering and Technology, Narava, Visakhapatnam<br><span style="color:#64748b">Final year · Expected graduation: 2027</span></div>
-</div></section>
+    <section id="skills" class="panel">
+      <h2>Technical Skills</h2>
+      <div class="grid">
+        <div class="tile"><h3>Programming</h3><div class="chips"><span class="chip">Python</span><span class="chip">C</span></div></div>
+        <div class="tile"><h3>Web Technologies</h3><div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span></div></div>
+        <div class="tile"><h3>AI &amp; Automation</h3><div class="chips"><span class="chip">n8n Workflow Automation</span><span class="chip">Prompt Engineering</span></div></div>
+        <div class="tile"><h3>Data Analytics</h3><div class="chips"><span class="chip">Data Analysis</span></div></div>
+        <div class="tile"><h3>Tools</h3><div class="chips"><span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">VS Code</span></div></div>
+      </div>
+    </section>
 
-<section id="contact"><div class="wrap">
-  <div class="contact"><h2 class="section-title">Let's Connect</h2>
-    <p>I'm interested in AI engineering internships and entry-level opportunities where I can keep learning, build practical solutions and contribute to a team.</p>
-    <p><a href="https://github.com/harshini-dev19" target="_blank" rel="noopener">GitHub</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a></p>
-  </div>
-</div></section>
-</main>
-<footer>© 2026 Deva Harshini · AI Engineering Portfolio</footer>
-</body></html>
+    <section id="training" class="panel">
+      <h2>Internship &amp; Training</h2>
+      <div class="item">
+        <h3>RINL (Vizag Steel Plant) – Industrial Training Intern</h3>
+        <div class="meta">April 2026 – June 2026</div>
+        <ul>
+          <li>Worked on a Full Stack Development project during industrial training.</li>
+          <li>Developed modules related to employee management, attendance, and payroll.</li>
+        </ul>
+      </div>
+      <div class="item">
+        <h3>IIT Bhubaneswar – Data Analytics Trainee</h3>
+        <ul>
+          <li>Completed training focused on data preprocessing, visualization, and deriving insights from datasets.</li>
+        </ul>
+      </div>
+      <div class="item">
+        <h3>NAANDI FOUNDATION – MAHINDRA PRIDE CLASSROOM</h3>
+        <div class="meta">2026–2027</div>
+      </div>
+    </section>
+
+    <section id="projects" class="panel">
+      <h2>Academic &amp; Personal Projects</h2>
+      <div class="grid">
+        <article class="tile">
+          <h3>UniGuide AI Agent</h3>
+          <p>Built an AI-powered chatbot using n8n workflow automation and conversation memory. Designed the workflow to support student-focused queries and interactive responses.</p>
+        </article>
+        <article class="tile">
+          <h3>Employee Payroll Management System</h3>
+          <p>Developed a basic payroll system for employee records with CRUD operations and salary calculation. Used MySQL for storing and retrieving employee and payroll information.</p>
+        </article>
+        <article class="tile">
+          <h3>Portfolio Website</h3>
+          <p>Designed and deployed a responsive personal portfolio to present projects, technical skills, and certifications.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="certifications" class="panel">
+      <h2>Certifications</h2>
+      <ul>
+        <li>Full Stack Development – RINL Steel Plant</li>
+        <li>Data Analytics – IIT Bhubaneswar</li>
+        <li>Cloud Computing – NPTEL (National Programme on Technology Enhanced Learning)</li>
+      </ul>
+    </section>
+
+    <section id="strengths" class="panel">
+      <h2>Strengths</h2>
+      <div class="chips">
+        <span class="chip">Willingness to Learn</span><span class="chip">Adaptability</span>
+        <span class="chip">Quick Learner</span><span class="chip">Team Collaboration</span>
+      </div>
+    </section>
+
+    <section id="activities" class="panel">
+      <h2>Achievements &amp; Activities</h2>
+      <ul>
+        <li>Participated in Science Fair competitions and technical events.</li>
+        <li>Participated in hackathons, sports, arts and crafts, and college cultural activities.</li>
+      </ul>
+    </section>
+
+    <section id="languages" class="panel">
+      <h2>Languages</h2>
+      <div class="chips"><span class="chip">English</span><span class="chip">Telugu</span></div>
+    </section>
+
+    <section id="contact" class="panel">
+      <h2>Contact</h2>
+      <p>I'm interested in opportunities to learn, contribute, and grow in the IT industry.</p>
+      <a class="button" href="mailto:odevaharshini19@gmail.com">Email Me</a>
+      <a class="button" href="https://github.com/harshini-dev19" target="_blank" rel="noopener">GitHub Profile</a>
+      <a class="button" href="https://harshini-dev19.github.io/portfolio/" target="_blank" rel="noopener">Visit Portfolio</a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">© 2026 ODIBOYINA DEVA HARSHINI · Built with HTML &amp; CSS</div>
+  </footer>
+</body>
+</html>
