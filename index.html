@@ -1,738 +1,95 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Deva Harshini | Portfolio</title>
-
-<meta name="description"
-content="Deva Harshini Portfolio">
-
-<link rel="stylesheet" href="style.css">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-
-<link rel="stylesheet"
-href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-
+<meta name="description" content="Deva Harshini — AI Engineering, Python development and AI workflow automation portfolio.">
+<title>Deva Harshini | AI Engineering Portfolio</title>
+<style>
+:root{--navy:#17263c;--ink:#253247;--muted:#64748b;--teal:#258b83;--pale:#eef5f5;--line:#e3eaf0;--white:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--ink);background:#f7f9fb;line-height:1.65}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{width:min(1060px,92%);margin:auto}.nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+.brand{font-weight:800;color:var(--navy);letter-spacing:.3px}.navlinks{display:flex;gap:22px;font-size:14px}.navlinks a{color:var(--muted)}
+.hero{padding:76px 0 66px;background:linear-gradient(135deg,#edf5f5,#f8f9fc 65%,#f4f0f8);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--teal);font-weight:700;text-transform:uppercase;letter-spacing:2px;font-size:12px}
+h1{font-size:clamp(36px,6vw,58px);line-height:1.08;letter-spacing:-1.5px;color:var(--navy);margin:14px 0}
+.hero p{font-size:18px;color:#536174;max-width:720px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}.btn{display:inline-block;padding:11px 18px;border-radius:9px;font-weight:700;border:1px solid var(--teal)}.primary{background:var(--teal);color:white}.secondary{color:var(--teal);background:white}
+section{padding:54px 0}.section-title{font-size:26px;color:var(--navy);margin:0 0 8px}.intro{color:var(--muted);margin:0 0 24px}
+.about{max-width:820px}.chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}.chip{background:var(--pale);border:1px solid #d8e9e7;color:#286e69;padding:7px 12px;border-radius:30px;font-size:13px;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.card{background:white;border:1px solid var(--line);border-radius:15px;padding:23px;box-shadow:0 8px 24px rgba(23,38,60,.04)}
+.card h3{color:var(--navy);margin:0 0 8px;font-size:19px}.card p{color:#586779;margin:8px 0}.meta{font-size:13px;color:var(--teal);font-weight:700}.status{display:inline-block;font-size:11px;padding:4px 9px;border-radius:20px;background:#fff6e6;color:#94651c;font-weight:700;margin-top:8px}
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.skill{padding:17px;background:white;border:1px solid var(--line);border-radius:12px}.skill strong{display:block;color:var(--navy);margin-bottom:5px}.skill span{font-size:14px;color:var(--muted)}
+.education{background:#fff;border:1px solid var(--line);border-radius:13px;padding:20px;max-width:760px}
+.contact{background:var(--navy);color:white;border-radius:18px;padding:34px}.contact h2{color:white}.contact p{color:#d4deea}.contact a{color:#9fe0d8}
+footer{padding:24px 0;color:var(--muted);font-size:13px;text-align:center}
+@media(max-width:700px){.nav{align-items:flex-start;gap:14px;flex-direction:column}.navlinks{gap:14px;flex-wrap:wrap}.grid,.skills{grid-template-columns:1fr}.hero{padding:54px 0}.hero p{font-size:16px}section{padding:40px 0}}
+</style>
 </head>
-
 <body>
-
-
-<!-- Progress -->
-
-<div id="progress"></div>
-
-<!-- Top Button -->
-
-<button id="topBtn">
-<i class="fas fa-arrow-up"></i>
-</button>
-
-<!-- ================= NAVBAR ================= -->
-
-<header>
-
-<nav>
-
-<h2 class="logo">
-<span>Deva</span> Harshini
-</h2>
-
-<ul class="nav-links">
-
-<li><a href="#home">Home</a></li>
-
-<li><a href="#about">About</a></li>
-
-<li><a href="#education">Education</a></li>
-
-<li><a href="#skills">Skills</a></li>
-
-<li><a href="#projects">Projects</a></li>
-
-<li><a href="#contact">Contact</a></li>
-
-</ul>
-
-<div class="right-nav">
-
-<button id="theme-toggle">
-<i class="fas fa-moon"></i>
-</button>
-
-<div class="menu-btn">
-<i class="fas fa-bars"></i>
-</div>
-
-</div>
-
-</nav>
-
+<header class="wrap nav">
+  <a class="brand" href="#home">DEVA HARSHINI</a>
+  <nav class="navlinks"><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#contact">Contact</a></nav>
 </header>
-
-<!-- ================= HERO ================= -->
-
-<section id="home" class="hero">
-
-<div class="hero-container">
-
-<div class="hero-text">
-
-<h4>Hello 👋 I'm</h4>
-
-<h1>Deva Harshini</h1>
-
-<h2>
-
-<span class="typing"></span>
-
-</h2>
-
-<p>
-
-I'm a passionate <b>Computer Science Engineering Final Year Student</b>
-
-who enjoys building responsive websites,
-
-modern user interfaces,
-
-and software applications.
-
-Currently looking for opportunities as a
-
-<b>Software Engineer / Frontend Developer.</b>
-
-</p>
-
-<div class="hero-buttons">
-
-<a href="#projects" class="btn primary">
-
-View Projects
-
-</a>
-
-<a href="resume/Deva_Harshini_Resume.pdf"
-
-download
-
-class="btn secondary">
-
-Download Resume
-
-</a>
-
-</div>
-
-<div class="social-icons">
-
-<a href="mailto:odevaharshini19@gmail.com">
-
-<i class="fas fa-envelope"></i>
-
-</a>
-
-<a href="https://github.com/harshini-dev19"
-
-target="_blank">
-
-<i class="fab fa-github"></i>
-
-</a>
-
-<a href="https://linkedin.com/in/harshini-dev19"
-
-target="_blank">
-
-<i class="fab fa-linkedin"></i>
-
-</a>
-
-</div>
-
-</div>
-
-<div class="hero-image">
-
-<img src="images/profile.jpeg"
-
-alt="Deva Harshini">
-
-</div>
-
-</div>
-
-</section>
-<!--================ ABOUT =================-->
-
-<section id="about">
-
-<h2 class="section-title">
-About Me
-</h2>
-
-<div class="about-container">
-
-<div class="about-card">
-
-<h3>Who am I?</h3>
-
-<p>
-
-I'm <strong>Deva Harshini</strong>, a passionate Computer Science Engineering Final Year student with strong interest in Software Development and Modern Web Technologies.
-
-I enjoy designing responsive websites, learning new technologies, and solving real-world problems through programming.
-
-Currently I'm preparing for Software Engineer placements and continuously improving my technical skills by building projects.
-
-</p>
-
-<div class="about-details">
-
-<div>
-
-<h4>Name</h4>
-
-<p>Deva Harshini</p>
-
-</div>
-
-<div>
-
-<h4>Email</h4>
-
-<p>odevaharshini19@gmail.com</p>
-
-</div>
-
-<div>
-
-<h4>Degree</h4>
-
-<p>B.Tech - CSE</p>
-
-</div>
-
-<div>
-
-<h4>Career Goal</h4>
-
-<p>Software Engineer</p>
-
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-</section>
-
-<!--================ EDUCATION =================-->
-
-<section id="education">
-
-<h2 class="section-title">
-Education
-</h2>
-
-<div class="timeline">
-
-<div class="timeline-item">
-
-<h3>B.Tech - Computer Science Engineering</h3>
-
-<span>2022 - 2026</span>
-
-<p>
-
-Currently pursuing Bachelor's Degree with focus on Java, Web Development, Database Management and Software Engineering.
-
-</p>
-
-</div>
-
-<div class="timeline-item">
-
-<h3>Intermediate (MPC)</h3>
-
-<span>2020 - 2022</span>
-
-<p>
-
-Completed Intermediate education with Mathematics, Physics and Chemistry.
-
-</p>
-
-</div>
-
-<div class="timeline-item">
-
-<h3>SSC</h3>
-
-<span>2020</span>
-
-<p>
-
-Completed Secondary School Education with excellent academic performance.
-
-</p>
-
-</div>
-
-</div>
-
-</section>
-
-<!--================ SKILLS =================-->
-
-<section id="skills">
-
-<h2 class="section-title">
-
-Technical Skills
-
-</h2>
-
-<div class="skills-container">
-
-<div class="skill">
-
-<p>
-
-HTML
-
-<span>95%</span>
-
-</p>
-
-<div class="progress">
-
-<span style="width:95%"></span>
-
-</div>
-
-</div>
-
-<div class="skill">
-
-<p>
-
-CSS
-
-<span>90%</span>
-
-</p>
-
-<div class="progress">
-
-<span style="width:90%"></span>
-
-</div>
-
-</div>
-
-<div class="skill">
-
-<p>
-
-JavaScript
-
-<span>85%</span>
-
-</p>
-
-<div class="progress">
-
-<span style="width:85%"></span>
-
-</div>
-
-</div>
-
-<div class="skill">
-
-<p>
-
-Java
-
-<span>88%</span>
-
-</p>
-
-<div class="progress">
-
-<span style="width:88%"></span>
-
-</div>
-
-</div>
-
-<div class="skill">
-
-<p>
-
-MySQL
-
-<span>82%</span>
-
-</p>
-
-<div class="progress">
-
-<span style="width:82%"></span>
-
-</div>
-
-</div>
-
-<div class="skill">
-
-<p>
-
-Git & GitHub
-
-<span>85%</span>
-
-</p>
-
-<div class="progress">
-
-<span style="width:85%"></span>
-
-</div>
-
-</div>
-
-<div class="skill">
-
-<p>
-
-VS Code
-
-<span>95%</span>
-
-</p>
-
-<div class="progress">
-
-<span style="width:95%"></span>
-
-</div>
-
-</div>
-
-<div class="skill">
-
-<p>
-
-Basic Flask & Node.js
-
-<span>70%</span>
-
-</p>
-
-<div class="progress">
-
-<span style="width:70%"></span>
-
-</div>
-
-</div>
-
-</div>
-
-</section>
-<!--================ PROJECTS =================-->
-
-<section id="projects">
-
-<h2 class="section-title">
-Projects
-</h2>
-
-<div class="project-grid">
-
-<div class="project-card">
-
-<i class="fas fa-building"></i>
-
-<h3>Employee Management System</h3>
-
-<p>
-
-A modern Employee Management System with Dashboard, Attendance, Payroll, Safety, Production and Employee modules using HTML, CSS, JavaScript, Java and MySQL.
-
-</p>
-
-<div class="project-links">
-
-<a href="https://github.com/harshini-dev19"
-target="_blank"
-class="btn-small">
-
-GitHub
-
-</a>
-
-<a href="#"
-class="btn-small">
-
-Live Demo
-
-</a>
-
-</div>
-
-</div>
-
-<div class="project-card">
-
-<i class="fas fa-user"></i>
-
-<h3>Portfolio Website</h3>
-
-<p>
-
-A premium responsive portfolio website with Glassmorphism UI, Dark Mode, Typing Animation, Scroll Effects and Responsive Design.
-
-</p>
-
-<div class="project-links">
-
-<a href="https://github.com/harshini-dev19"
-target="_blank"
-class="btn-small">
-
-GitHub
-
-</a>
-
-<a href="#"
-class="btn-small">
-
-Live Demo
-
-</a>
-
-</div>
-
-</div>
-
-<div class="project-card">
-
-<i class="fas fa-list-check"></i>
-
-<h3>To-Do Application</h3>
-
-<p>
-
-A task management application using JavaScript with Local Storage support, CRUD operations and responsive UI.
-
-</p>
-
-<div class="project-links">
-
-<a href="https://github.com/harshini-dev19"
-target="_blank"
-
-class="btn-small">
-
-GitHub
-
-</a>
-
-<a href="#"
-class="btn-small">
-
-Live Demo
-
-</a>
-
-</div>
-
-</div>
-
-</div>
-
-</section>
-
-<!--================ CONTACT =================-->
-
-<section id="contact">
-
-<h2 class="section-title">
-Contact Me
-</h2>
-
-<div class="contact-container">
-
-<div class="glass-card">
-
-<h3>Let's Connect 🚀</h3>
-
-<p>
-
-I'm actively looking for Software Engineer and Frontend Developer opportunities.
-
-Feel free to contact me.
-
-</p>
-
-<div class="contact-item">
-
-<i class="fas fa-envelope"></i>
-
-<span>
-
-odevaharshini19@gmail.com
-
-</span>
-
-</div>
-
-<div class="contact-item">
-
-<i class="fab fa-github"></i>
-
-<a href="https://github.com/harshini-dev19"
-target="_blank">
-
-GitHub Profile
-
-</a>
-
-</div>
-
-<div class="contact-item">
-
-<i class="fab fa-linkedin"></i>
-
-<a href="https://www.linkedin.com/in/harshini-dev19"
-target="_blank">
-
-LinkedIn Profile
-
-</a>
-
-</div>
-
-<div class="contact-item">
-
-<i class="fas fa-file-pdf"></i>
-
-<a href="resume/Deva_Harshini_Resume.pdf"
-download>
-
-Download Resume
-
-</a>
-
-</div>
-
-</div>
-
-<form class="glass-card">
-
-<input
-type="text"
-placeholder="Your Name"
-required>
-
-<input
-type="email"
-placeholder="Your Email"
-required>
-
-<input
-type="text"
-placeholder="Subject"
-required>
-
-<textarea
-placeholder="Your Message"
-required></textarea>
-
-<button
-type="submit"
-class="btn primary">
-
-Send Message
-
-</button>
-
-</form>
-
-</div>
-
-</section>
-
-<!--================ FOOTER =================-->
-
-<footer>
-
-<div class="footer-content">
-
-<h2>
-
-Deva Harshini
-
-</h2>
-
-<p>
-
-Software Developer |
-Frontend Developer |
-B.Tech Final Year CSE Student
-
-</p>
-
-<div class="footer-icons">
-
-<a href="mailto:odevaharshini19@gmail.com">
-
-<i class="fas fa-envelope"></i>
-
-</a>
-
-<a href="https://github.com/harshini-dev19"
-target="_blank">
-
-<i class="fab fa-github"></i>
-
-</a>
-
-<a href="https://www.linkedin.com/in/harshini-dev19"
-target="_blank">
-
-<i class="fab fa-linkedin"></i>
-
-</a>
-
-</div>
-
-<p class="copyright">
-
-© 2026 Deva Harshini. All Rights Reserved.
-
-</p>
-
-</div>
-
-</footer>
-
-<script src="script.js"></script>
-
-</body>
-
-</html>
+<main>
+<section class="hero" id="home"><div class="wrap">
+  <div class="eyebrow">Computer Science & Engineering · Final Year</div>
+  <h1>Building useful solutions<br>with AI and automation.</h1>
+  <p>I'm Deva Harshini, an aspiring AI Engineer interested in Python development, AI agents, workflow automation and practical applications that make everyday tasks easier.</p>
+  <div class="actions"><a class="btn primary" href="#projects">Explore Projects</a><a class="btn secondary" href="https://github.com/harshini-dev19" target="_blank" rel="noopener">GitHub Profile</a></div>
+</div></section>
+
+<section id="about"><div class="wrap about">
+  <h2 class="section-title">About Me</h2>
+  <p class="intro">A final-year B.Tech Computer Science and Engineering student from Visakhapatnam, focused on learning by building. I enjoy exploring AI tools, connecting components into useful workflows and developing student-focused applications. I am seeking an opportunity to learn from experienced teams and contribute to real projects.</p>
+  <div class="chips"><span class="chip">AI Agents</span><span class="chip">Generative AI</span><span class="chip">Python</span><span class="chip">Workflow Automation</span><span class="chip">Problem Solving</span></div>
+</div></section>
+
+<section id="skills" style="background:#f0f4f7"><div class="wrap">
+  <h2 class="section-title">Technical Skills</h2><p class="intro">Tools and technologies used in my learning and projects.</p>
+  <div class="skills">
+    <div class="skill"><strong>Programming & Apps</strong><span>Python, Streamlit, HTML, CSS, JavaScript (foundational)</span></div>
+    <div class="skill"><strong>AI & Automation</strong><span>n8n, Ollama, AI Agent workflows, LLM integration, conversational memory</span></div>
+    <div class="skill"><strong>Data & Integration</strong><span>SQLite, API integration, SerpAPI</span></div>
+    <div class="skill"><strong>Developer Tools</strong><span>GitHub, VS Code</span></div>
+    <div class="skill"><strong>Creative Tools</strong><span>Canva, digital content creation</span></div>
+    <div class="skill"><strong>Learning Focus</strong><span>AI engineering, agentic workflows, application development</span></div>
+  </div>
+</div></section>
+
+<section id="projects"><div class="wrap">
+  <h2 class="section-title">Selected Projects</h2><p class="intro">A selection of academic and personal work. Project status is stated transparently.</p>
+  <div class="grid">
+    <article class="card"><div class="meta">AI AGENT · n8n</div><h3>UniGuide AI Agent</h3>
+      <p>An AI-powered university assistance chatbot built with an n8n workflow. The flow connects incoming chat messages to an AI Agent, using Ollama as the language model, conversational memory and SerpAPI for search-based information retrieval.</p>
+      <p><b>Tools:</b> n8n, Ollama, AI Agent, conversational memory, SerpAPI.</p>
+      <a href="https://github.com/harshini-dev19/UniGuide-AI-Agent" target="_blank" rel="noopener">View project repository →</a>
+    </article>
+    <article class="card"><div class="meta">PERSONAL PROJECT · PYTHON</div><h3>StudentMate AI</h3>
+      <p>A student-support application in development, combining AI assistance with PDF learning support, quiz practice, study planning and progress tracking. Uses a local Ollama model for AI responses and SQLite for data storage.</p>
+      <p><b>Tools:</b> Python, Streamlit, Ollama, SQLite.</p>
+      <span class="status">Ongoing project</span>
+    </article>
+    <article class="card"><div class="meta">ACADEMIC PROJECT</div><h3>NH-SETU — Logistics & Goods Supply Platform</h3>
+      <p>An academic project concept for connecting drivers, brokers and administrators through a digital logistics platform, with areas such as load matching, trip lifecycle, verification and payment handling.</p>
+      <p><b>Note:</b> Add the exact technologies and implemented modules based on your team's actual work.</p>
+      <span class="status">Academic project</span>
+    </article>
+  </div>
+</div></section>
+
+<section id="education" style="background:#f0f4f7"><div class="wrap">
+  <h2 class="section-title">Education</h2>
+  <div class="education"><b>B.Tech — Computer Science and Engineering</b><br>Visakha Institute of Engineering and Technology, Narava, Visakhapatnam<br><span style="color:#64748b">Final year · Expected graduation: 2027</span></div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <div class="contact"><h2 class="section-title">Let's Connect</h2>
+    <p>I'm interested in AI engineering internships and entry-level opportunities where I can keep learning, build practical solutions and contribute to a team.</p>
+    <p><a href="https://github.com/harshini-dev19" target="_blank" rel="noopener">GitHub</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a></p>
+  </div>
+</div></section>
+</main>
+<footer>© 2026 Deva Harshini · AI Engineering Portfolio</footer>
+</body></html>
