@@ -1,225 +1,61 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Portfolio of ODIBOYINA DEVA HARSHINI, Computer Science Engineering student interested in AI and Full Stack Development.">
-  <title>ODIBOYINA DEVA HARSHINI | Portfolio</title>
-  <style>
-    :root {
-      --bg: #f4f7fb;
-      --surface: #ffffff;
-      --ink: #172338;
-      --muted: #607087;
-      --accent: #087f8c;
-      --accent2: #155e75;
-      --line: #dce5ee;
-      --soft: #e8f4f5;
-      --shadow: 0 12px 32px rgba(24, 47, 75, .08);
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0; background: var(--bg); color: var(--ink);
-      font-family: Inter, "Segoe UI", Arial, sans-serif; line-height: 1.65;
-    }
-    a { color: var(--accent2); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .container { width: min(1100px, 91%); margin: auto; }
-    header {
-      background: linear-gradient(125deg, #10243d, #155e75);
-      color: white; padding: 64px 0 54px;
-    }
-    .hero { display: grid; grid-template-columns: 170px 1fr; gap: 28px; align-items: center; }
-.profile-photo { width: 160px; height: 160px; object-fit: cover; border-radius: 50%; border: 4px solid rgba(255,255,255,.85); box-shadow: 0 8px 24px rgba(0,0,0,.2); }
-.hero-actions { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 10px; }
-.hero-actions a { display: inline-block; background: #fff; color: #155e75; padding: 9px 15px; border-radius: 999px; font-weight: 700; }
-@media (max-width: 700px) { .hero { grid-template-columns: 1fr; } .profile-photo { width: 132px; height: 132px; } }
-    .eyebrow { color: #a9e2e5; text-transform: uppercase; letter-spacing: 2px; font-size: .78rem; font-weight: 700; }
-    h1 { font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.12; margin: 10px 0; letter-spacing: -.8px; }
-    .tagline { font-size: clamp(1.05rem, 2vw, 1.3rem); color: #d9edf1; margin: 0 0 12px; }
-    .location { color: #c4dce5; margin: 0 0 18px; }
-    .contact { display: flex; flex-wrap: wrap; gap: 10px 20px; color: #edf7fa; font-size: .95rem; }
-    .contact a { color: #ffffff; }
-    nav { background: #fff; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 10; }
-    nav .container { display: flex; gap: 22px; overflow-x: auto; padding-top: 13px; padding-bottom: 13px; white-space: nowrap; }
-    nav a { color: #40536b; font-size: .9rem; font-weight: 650; }
-    main { padding: 34px 0 60px; }
-    section { margin: 0 0 22px; }
-    .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 26px; box-shadow: var(--shadow); }
-    h2 { margin: 0 0 16px; font-size: 1.35rem; letter-spacing: -.2px; }
-    h2:after { content: ""; display: block; width: 44px; height: 3px; background: var(--accent); border-radius: 5px; margin-top: 8px; }
-    h3 { margin: 0 0 5px; font-size: 1.04rem; }
-    p { margin: 7px 0; color: var(--muted); }
-    .meta { color: #738198; font-size: .9rem; }
-    .item { padding: 15px 0; border-bottom: 1px solid var(--line); }
-    .item:first-of-type { padding-top: 0; }
-    .item:last-child { border-bottom: 0; padding-bottom: 0; }
-    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-    .tile { background: #fbfdff; border: 1px solid var(--line); border-radius: 13px; padding: 17px; }
-    .tile p { margin-bottom: 0; }
-    .chips { display: flex; flex-wrap: wrap; gap: 9px; }
-    .chip { background: var(--soft); color: #155e75; border: 1px solid #d2e9eb; border-radius: 999px; padding: 6px 12px; font-size: .9rem; font-weight: 600; }
-    ul { color: var(--muted); padding-left: 20px; margin: 8px 0 0; }
-    li { margin: 5px 0; }
-    .footer { text-align: center; padding: 26px 0 38px; color: #718096; font-size: .9rem; }
-    .button { display: inline-block; background: #fff; color: #155e75; padding: 9px 15px; border-radius: 999px; font-weight: 700; margin: 5px 8px 0 0; }
-    @media (max-width: 700px) {
-      header { padding: 48px 0 40px; }
-      .grid { grid-template-columns: 1fr; }
-      .panel { padding: 21px; }
-      nav .container { gap: 16px; }
-    }
-  </style>
-</head>
-<body>
-  <header id="top">
-    <div class="container hero">
-      <img class="profile-photo" src="profile.jpeg" alt="Profile photo of ODIBOYINA DEVA HARSHINI">
-      <div>
-        <div class="eyebrow">Personal Portfolio</div>
-        <h1>ODIBOYINA DEVA HARSHINI</h1>
-        <p class="tagline">Computer Science Engineering Student | AI &amp; Full Stack Development Enthusiast</p>
-        <p class="location">Andhra Pradesh, India</p>
-        <div class="contact">
-          <a href="mailto:odevaharshini19@gmail.com">odevaharshini19@gmail.com</a>
-          <a href="tel:+918328356364">+91 8328356364</a>
-          <a href="https://github.com/harshini-dev19" target="_blank" rel="noopener">GitHub: github.com/harshini-dev19</a>
-          <a href="https://harshini-dev19.github.io/portfolio/" target="_blank" rel="noopener">Portfolio Website</a>
-        </div>
-        <div class="hero-actions">
-          <a href="deva_harshini%20resume.pdf" target="_blank" rel="noopener">View Resume</a>
-          <a href="deva_harshini%20resume.pdf" download>Download Resume</a>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <nav aria-label="Main navigation">
-    <div class="container">
-      <a href="#about">About</a><a href="#education">Education</a><a href="#skills">Skills</a>
-      <a href="#training">Training</a><a href="#projects">Projects</a><a href="#certifications">Certifications</a>
-      <a href="#activities">Activities</a><a href="#contact">Contact</a>
-    </div>
-  </nav>
-
-  <main class="container">
-    <section id="about" class="panel">
-      <h2>Professional Summary</h2>
-      <p>Motivated fresher with practical industrial training experience in Full Stack Development and knowledge of Python, HTML, CSS, JavaScript, and AI technologies. A quick learner with good problem-solving and teamwork skills, seeking an opportunity to apply my skills and grow in the IT industry.</p>
-    </section>
-
-    <section id="education" class="panel">
-      <h2>Education</h2>
-      <div class="item">
-        <h3>B.Tech – Computer Science and Engineering</h3>
-        <p>Visakha Institute of Engineering and Technology, Narava</p>
-        <div class="meta">2023–2027 · CGPA: 8.74</div>
-      </div>
-      <div class="item">
-        <h3>Intermediate – MPC</h3>
-        <p>Sri Chaitanya Junior College, Gajuwaka</p>
-        <div class="meta">2021–2023 · 69.8%</div>
-      </div>
-      <div class="item">
-        <h3>SSC</h3>
-        <p>Chalapathi High School, Gajuwaka</p>
-        <div class="meta">2021 · 98%</div>
-      </div>
-    </section>
-
-    <section id="skills" class="panel">
-      <h2>Technical Skills</h2>
-      <div class="grid">
-        <div class="tile"><h3>Programming</h3><div class="chips"><span class="chip">Python</span><span class="chip">C</span></div></div>
-        <div class="tile"><h3>Web Technologies</h3><div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span></div></div>
-        <div class="tile"><h3>AI &amp; Automation</h3><div class="chips"><span class="chip">n8n Workflow Automation</span><span class="chip">Prompt Engineering</span></div></div>
-        <div class="tile"><h3>Data Analytics</h3><div class="chips"><span class="chip">Data Analysis</span></div></div>
-        <div class="tile"><h3>Tools</h3><div class="chips"><span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">VS Code</span></div></div>
-      </div>
-    </section>
-
-    <section id="training" class="panel">
-      <h2>Internship &amp; Training</h2>
-      <div class="item">
-        <h3>RINL (Vizag Steel Plant) – Industrial Training Intern</h3>
-        <div class="meta">April 2026 – June 2026</div>
-        <ul>
-          <li>Worked on a Full Stack Development project during industrial training.</li>
-          <li>Developed modules related to employee management, attendance, and payroll.</li>
-        </ul>
-      </div>
-      <div class="item">
-        <h3>IIT Bhubaneswar – Data Analytics Trainee</h3>
-        <ul>
-          <li>Completed training focused on data preprocessing, visualization, and deriving insights from datasets.</li>
-        </ul>
-      </div>
-      <div class="item">
-        <h3>NAANDI FOUNDATION – MAHINDRA PRIDE CLASSROOM</h3>
-        <div class="meta">2026–2027</div>
-      </div>
-    </section>
-
-    <section id="projects" class="panel">
-      <h2>Academic &amp; Personal Projects</h2>
-      <div class="grid">
-        <article class="tile">
-          <h3>UniGuide AI Agent</h3>
-          <p>Built an AI-powered chatbot using n8n workflow automation and conversation memory. Designed the workflow to support student-focused queries and interactive responses.</p>
-        </article>
-        <article class="tile">
-          <h3>Employee Payroll Management System</h3>
-          <p>Developed a basic payroll system for employee records with CRUD operations and salary calculation. Used MySQL for storing and retrieving employee and payroll information.</p>
-        </article>
-        <article class="tile">
-          <h3>Portfolio Website</h3>
-          <p>Designed and deployed a responsive personal portfolio to present projects, technical skills, and certifications.</p>
-        </article>
-      </div>
-    </section>
-
-    <section id="certifications" class="panel">
-      <h2>Certifications</h2>
-      <ul>
-        <li>Full Stack Development – RINL Steel Plant</li>
-        <li>Data Analytics – IIT Bhubaneswar</li>
-        <li>Cloud Computing – NPTEL (National Programme on Technology Enhanced Learning)</li>
-      </ul>
-    </section>
-
-    <section id="strengths" class="panel">
-      <h2>Strengths</h2>
-      <div class="chips">
-        <span class="chip">Willingness to Learn</span><span class="chip">Adaptability</span>
-        <span class="chip">Quick Learner</span><span class="chip">Team Collaboration</span>
-      </div>
-    </section>
-
-    <section id="activities" class="panel">
-      <h2>Achievements &amp; Activities</h2>
-      <ul>
-        <li>Participated in Science Fair competitions and technical events.</li>
-        <li>Participated in hackathons, sports, arts and crafts, and college cultural activities.</li>
-      </ul>
-    </section>
-
-    <section id="languages" class="panel">
-      <h2>Languages</h2>
-      <div class="chips"><span class="chip">English</span><span class="chip">Telugu</span></div>
-    </section>
-
-    <section id="contact" class="panel">
-      <h2>Contact</h2>
-      <p>I'm interested in opportunities to learn, contribute, and grow in the IT industry.</p>
-      <a class="button" href="mailto:odevaharshini19@gmail.com">Email Me</a>
-      <a class="button" href="https://github.com/harshini-dev19" target="_blank" rel="noopener">GitHub Profile</a>
-      <a class="button" href="https://harshini-dev19.github.io/portfolio/" target="_blank" rel="noopener">Visit Portfolio</a>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="container">© 2026 ODIBOYINA DEVA HARSHINI · Built with HTML &amp; CSS</div>
-  </footer>
-</body>
-</html>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deva Harshini Odiboyina | Portfolio</title>
+<meta name="description" content="Computer Science student working in web development and data analytics.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1b1f4b;--bg:#eef1f7;--paper:#fff;--gold:#f2a900;--teal:#0f6e66}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:1.08rem/1.6 'Source Sans 3',sans-serif}
+h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;line-height:1.1}
+a{color:var(--teal);font-weight:600}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:960px;margin:auto;padding-left:20px;padding-right:20px}
+nav{display:flex;flex-wrap:wrap;gap:20px;padding-top:18px;padding-bottom:18px}nav a{text-decoration:none}
+header{background:var(--ink);color:#fff}header nav a{color:#fff}
+.hero{display:flex;gap:32px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-top:36px;padding-bottom:30px}
+h1{font-size:clamp(2.4rem,9vw,5.2rem)}
+.hero p{max-width:34rem;margin-top:16px}
+.photo{width:190px;height:190px;border-radius:50%;border:5px solid var(--gold);background:var(--teal);display:grid;place-items:center;font:700 3.5rem 'Bricolage Grotesque';overflow:hidden;position:relative}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btn,button#run{border:2px solid var(--gold);border-radius:6px;padding:9px 18px;color:#fff;text-decoration:none;font:600 1rem 'Source Sans 3',sans-serif;cursor:pointer}
+.btn.main{background:var(--gold);color:var(--ink)}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;padding-top:10px}
+.node{position:relative;background:#2b3066;color:#fff;border:2px solid #777fc0;border-radius:12px;padding:16px 4px;font:600 1rem 'Source Sans 3',sans-serif;cursor:pointer}
+.node:not(:last-child)::after{content:'';position:absolute;left:100%;top:50%;width:22px;border-top:2px dashed var(--gold)}
+.node[aria-pressed=true]{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+#out{min-height:5.5em;padding-top:18px;padding-bottom:30px}
+section{padding-top:56px}h2{font-size:2.1rem;margin-bottom:22px}
+.proj{display:grid;grid-template-columns:1fr 1.5fr;gap:28px;background:var(--paper);border-left:6px solid var(--gold);padding:26px;margin-bottom:18px}
+.tools{color:var(--teal);margin-top:8px;font-weight:600}
+.demo{margin:18px 0;border-top:1px solid #d5d9e8;padding-top:14px}
+#steps{margin:10px 0 14px 22px}#steps li{padding:2px 8px;border-radius:4px}#steps li.on{background:var(--gold)}
+button#run{background:var(--ink);border-color:var(--ink)}
+.row{display:grid;grid-template-columns:1fr 1.5fr;gap:28px;padding:18px 0;border-top:2px solid #cfd4e6}.row h3{font-size:1.15rem}
+footer{background:var(--ink);color:#fff;margin-top:64px;padding:44px 0}footer a{color:var(--gold);overflow-wrap:anywhere}
+@media(max-width:640px){.proj,.row{grid-template-columns:1fr;gap:10px}.flow{grid-template-columns:1fr 1fr}.node::after{display:none}.photo{width:140px;height:140px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<header><nav class="wrap" aria-label="Main"><a href="#projects">Projects</a><a href="#training">Training</a><a href="#skills">Skills</a><a href="#certificates">Certificates</a><a href="#contact">Contact</a></nav>
+<div class="wrap hero"><div><h1>Odiboyina<br>Deva Harshini</h1>
+<p>Final-year Computer Science student in Andhra Pradesh, working in web development and data analytics. I am looking for an entry-level trainee role.</p>
+<div class="links"><a class="btn main" href="resume.pdf">Download resume</a><a class="btn" href="https://www.linkedin.com/in/harshini-dev19">LinkedIn</a><a class="btn" href="https://github.com/harshini-dev19">GitHub</a></div></div>
+<div class="photo" aria-hidden="true">DH<img src="profile.jpeg" alt="" onerror="this.remove()"></div></div>
+<div class="wrap"><div class="flow" role="group" aria-label="What I work on"><button type="button" class="node" aria-pressed="true" data-t="I helped build the frontend and database of a team payroll system at RINL, using J2EE, Python and MongoDB.">Web</button><button type="button" class="node" aria-pressed="false" data-t="I trained at CTTC Bhubaneswar and built dashboards with Excel and Power BI.">Data</button><button type="button" class="node" aria-pressed="false" data-t="I built UniGuide, a student assistant that connects n8n, Gemini and SerpAPI.">Automation</button><button type="button" class="node" aria-pressed="false" data-t="I create magazines and content with Canva.">Design</button></div><p id="out" aria-live="polite">I helped build the frontend and database of a team payroll system at RINL, using J2EE, Python and MongoDB.</p></div></header>
+<main class="wrap">
+<section id="projects"><h2>Projects</h2><article class="proj"><div><h3>UniGuide AI Agent</h3><p class="tools">n8n, Google Gemini, SerpAPI</p></div><div><p>An AI assistant that answers student queries and remembers the conversation.</p><div class="demo"><p><strong>See how a message travels</strong></p>
+<ol id="steps"><li>Chat message arrives</li><li>AI Agent reads it</li><li>Memory recalls the conversation</li><li>Gemini understands, SerpAPI searches if needed</li><li>The reply is sent back</li></ol>
+<button id="run" type="button">Send a sample message</button></div><p><a href="https://github.com/harshini-dev19/UniGuide-AI-Agent">View code on GitHub</a></p></div></article><article class="proj"><div><h3>Employee payroll system</h3><p class="tools">J2EE, Web 2.0, Python, MongoDB</p></div><div><p>A team project during my RINL training. I helped develop the frontend and database for employee records and salary calculation.</p></div></article><article class="proj"><div><h3>Netflix and health dashboards</h3><p class="tools">Excel, Power BI</p></div><div><p>Dashboards from my CTTC training, analysing Netflix viewing data and disease ratings in India.</p></div></article><article class="proj"><div><h3>Trip Planner (hackathon concept)</h3><p class="tools">Team Apex, 5 members</p></div><div><p>A travel app idea that helps with language problems abroad, tracks group members who get separated, finds nearby restaurants and plans the trip budget.</p></div></article><article class="proj"><div><h3>This portfolio</h3><p class="tools">HTML, CSS, JavaScript</p></div><div><p>A responsive website that brings my profile, projects and certificates together.</p></div></article></section>
+<section id="training"><h2>Training</h2><div class="row"><h3>RINL, Visakhapatnam Steel Plant</h3><p>Full Stack Development, J2EE and Web 2.0. 20 April to 13 June 2026.</p></div><div class="row"><h3>CTTC Bhubaneswar</h3><p>Data Analytics. 5 December 2025 to 10 February 2026.</p></div><div class="row"><h3>Naandi Foundation</h3><p>Mahindra Pride Classroom: communication, teamwork, group discussions and paper presentation. September 2026.</p></div></section>
+<section id="skills"><h2>Skills</h2><div class="row"><h3>Web</h3><p>HTML, CSS, JavaScript (basics)</p></div><div class="row"><h3>Programming and database</h3><p>Python (basics), C (basics), MongoDB</p></div><div class="row"><h3>Data analytics</h3><p>Excel, Power BI</p></div><div class="row"><h3>AI and automation</h3><p>n8n, Google Gemini, SerpAPI</p></div><div class="row"><h3>Design and content</h3><p>Canva, magazine design, content creation</p></div><div class="row"><h3>Tools</h3><p>Git, GitHub, VS Code</p></div></section>
+<section id="certificates"><h2>Certificates</h2><div class="row"><h3>NPTEL: Internet of Things</h3><p>IIT Kharagpur, 75%, Elite, 2026</p></div><div class="row"><h3>NPTEL: Cloud Computing</h3><p>IIT Kharagpur, 73%, 2026</p></div><div class="row"><h3>NPTEL: Wastewater Treatment and Recycling</h3><p>IIT Kanpur, 60%, Elite, 2026</p></div><div class="row"><h3>Data Analytics</h3><p>CTTC Bhubaneswar, 2026</p></div><div class="row"><h3>Full Stack Development</h3><p>RINL, 2026</p></div></section>
+<section id="education"><h2>Education</h2><div class="row"><h3>B.Tech, Computer Science</h3><p>Visakha Institute of Engineering and Technology, 2023 to 2027. CGPA 8.74</p></div><div class="row"><h3>Intermediate (MPC)</h3><p>Sri Chaitanya Junior College, 2021 to 2023. 69.6%</p></div><div class="row"><h3>SSC</h3><p>Chalapathi High School, 2021. CGPA 9.8</p></div></section>
+<section id="activities"><h2>Activities</h2><div class="row"><h3>IndiaHackathon</h3><p>Selected in the first round with Team Apex.</p></div><div class="row"><h3>National Science Day</h3><p>Presented a model at the VIET English Expo, February 2024.</p></div><div class="row"><h3>National Science Fair</h3><p>Volunteer.</p></div><div class="row"><h3>Basketball</h3><p>Reliance Foundation Jr. NBA Skills Challenge, 2017 to 2018.</p></div><div class="row"><h3>Languages</h3><p>English and Telugu</p></div></section>
+</main>
+<footer id="contact"><div class="wrap"><h2>Let's talk</h2><p>Email <a href="mailto:odevaharshini19@gmail.com">odevaharshini19@gmail.com</a></p><p>Phone <a href="tel:+918328356364">+91 8328356364</a></p></div></footer>
+<script>
+document.querySelectorAll('.node').forEach(b=>b.onclick=()=>{document.querySelectorAll('.node').forEach(n=>n.setAttribute('aria-pressed',n===b));document.getElementById('out').textContent=b.dataset.t});
+const run=document.getElementById('run'),li=[...document.querySelectorAll('#steps li')];
+run.onclick=()=>{run.disabled=true;let i=0;const t=()=>{li.forEach((l,j)=>l.classList.toggle('on',j===i));if(i++<li.length)setTimeout(t,900);else run.disabled=false};t()};
+</script></body></html>
