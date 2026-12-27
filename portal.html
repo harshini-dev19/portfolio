@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Employee Portal Practice Demo</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,sans-serif;background:#eef1f7;color:#1b1f4b}
+header{background:#1b1f4b;color:#fff;padding:16px}
+h1{margin:0;font-size:1.4rem}
+main{max-width:800px;margin:auto;padding:16px}
+section{background:#fff;padding:16px;margin-bottom:16px;border-radius:8px}
+label{display:block;margin-bottom:8px;font-weight:600}
+input{display:block;width:100%;padding:8px;border:1px solid #99a;border-radius:4px;font:inherit}
+button{padding:8px 14px;margin:4px 4px 0 0;border:0;border-radius:4px;background:#0f6e66;color:#fff;font:inherit;cursor:pointer}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:8px;border-bottom:1px solid #dde;white-space:nowrap}
+.error{color:#b00020}
+[hidden]{display:none}
+select{display:block;width:100%;padding:8px;font:inherit}nav button{background:#1b1f4b}
+</style>
+</head>
+<body>
+<header><h1>Employee Portal Practice Demo</h1></header>
+<main>
+<section id="loginBox"><form id="loginForm">
+<label>Username <input id="user" required autocapitalize="none"></label>
+<label>Password <input id="pass" type="password" required></label>
+<button>Log in</button>
+<p>Admin: admin / demo123<br>Employee: asha / demo123</p>
+<p class="error" id="err" role="alert"></p></form></section>
+<div id="app" hidden><nav id="menu"></nav><p id="msg" role="status"></p><section id="view"></section></div>
+</main>
+<script>
+// DATA: saved only in this browser
+const $ = id => document.getElementById(id);
+const fresh = () => ({
+  users: [
+    {id:1, name:"Admin", user:"admin", pass:"demo123", role:"admin"},
+    {id:2, name:"Asha (sample)", user:"asha", pass:"demo123", role:"employee", dept:"Accounts", basic:25000, phone:""}
+  ],
+  attendance: {},   // {"2026-12-26": {2: "Present"}}
+  notes: ["Welcome to the practice portal."]
+});
+let db = fresh(), me = null;
+try { db = JSON.parse(localStorage.getItem("portalDemo")) || db; } catch (e) {}
+const save = () => { try { localStorage.setItem("portalDemo", JSON.stringify(db)); } catch (e) {} };
+
+// HELPERS
+const today = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset()*60000).toISOString().slice(0,10); };
+const money = n => "₹" + n.toLocaleString("en-IN", {maximumFractionDigits:2});
+const staff = () => db.users.filter(u => u.role === "employee");
+// Make typed text safe before putting it on the page
+const safe = t => String(t).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const table = (heads, rows) => `<div class="scroll"><table><tr>${heads.map(h=>`<th>${h}</th>`).join("")}</tr>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</table></div>`;
+const field = (label, id, type="text", value="") => `<label>${label} <input id="${id}" type="${type}" value="${safe(value)}" required></label>`;
+
+// PAYROLL: cut one day's pay for each day marked Absent this month
+function salary(u) {
+  const month = today().slice(0,7);
+  const absent = Object.keys(db.attendance).filter(d => d.startsWith(month) && db.attendance[d][u.id] === "Absent").length;
+  const hra = u.basic*0.20, da = u.basic*0.10, gross = u.basic+hra+da, pf = u.basic*0.12;
+  const leave = gross/30*absent;
+  return {absent, hra, da, gross, pf, leave, net: Math.max(0, gross-pf-leave)};
+}
+
+// PAGES
+const pages = {
+  Employees() {
+    return `<h2>Employees</h2>${table(["Name","Username","Department","Basic","Actions"], staff().map(u =>
+      [safe(u.name), safe(u.user), safe(u.dept), money(u.basic), `<button data-reset="${u.id}">Reset password</button><button data-del="${u.id}">Delete</button>`]))}
+      <h2>Add employee</h2><form data-form="add">${field("Name","n")}${field("Username","un")}${field("Department","dp")}${field("Basic salary (₹)","bs","number")}<button>Add</button></form>
+      <p>New and reset passwords are demo123.</p>`;
+  },
+  Attendance() {
+    if (me.role === "admin") return `<h2>Mark attendance</h2><form data-form="mark">${field("Date","dt","date",today())}
+      <label>Employee <select id="who">${staff().map(u=>`<option value="${u.id}">${safe(u.name)}</option>`).join("")}</select></label>
+      <label>Status <select id="st"><option>Present</option><option>Absent</option></select></label><button>Save</button></form>
+      ${history(staff())}`;
+    return `<h2>My attendance</h2><button data-present="1">Mark me present today</button>${history([me])}`;
+  },
+  Payroll() {
+    const list = me.role === "admin" ? staff() : [me];
+    return `<h2>Payroll for this month</h2>${table(["Name","Gross","PF","Absent days","Absent cut","Net pay"], list.map(u => {
+      const s = salary(u);
+      return [safe(u.name), money(s.gross), money(s.pf), s.absent, money(s.leave), money(s.net)];
+    }))}<button data-print="1">Print</button>`;
+  },
+  Notifications() {
+    const form = me.role === "admin" ? `<form data-form="note">${field("New message","nt")}<button>Send to all</button></form>` : "";
+    return `<h2>Notifications</h2>${form}<ul>${db.notes.map(n=>`<li>${safe(n)}</li>`).join("")}</ul>`;
+  },
+  Profile() {
+    return `<h2>My profile</h2><p>${safe(me.name)} (${me.role})</p>
+      <form data-form="profile">${field("Phone","ph","tel",me.phone||"")}<button>Save phone</button></form>
+      <form data-form="password">${field("Current password","op","password")}${field("New password","np","password")}<button>Change password</button></form>`;
+  }
+};
+function history(list) {
+  const rows = [];
+  Object.keys(db.attendance).sort().reverse().forEach(d => list.forEach(u => {
+    if (db.attendance[d][u.id]) rows.push([d, safe(u.name), db.attendance[d][u.id]]);
+  }));
+  return table(["Date","Name","Status"], rows);
+}
+
+// NAVIGATION
+let current;
+function show(name, message = "") {
+  current = name;
+  $("view").innerHTML = pages[name]();
+  $("msg").textContent = message;
+}
+function mark(date, id, status) {
+  db.attendance[date] = db.attendance[date] || {};
+  db.attendance[date][id] = status;
+}
+
+// LOGIN (practice only, not real security)
+$("loginForm").onsubmit = e => {
+  e.preventDefault();
+  me = db.users.find(u => u.user === $("user").value.trim().toLowerCase() && u.pass === $("pass").value);
+  if (!me) return $("err").textContent = "Wrong username or password.";
+  $("loginBox").hidden = true; $("app").hidden = false;
+  const names = me.role === "admin" ? ["Employees","Attendance","Payroll","Notifications","Profile"] : ["Attendance","Payroll","Notifications","Profile"];
+  $("menu").innerHTML = names.map(n=>`<button data-page="${n}">${n}</button>`).join("") + "<button data-out='1'>Log out</button>";
+  show(names[0]);
+};
+
+// BUTTONS
+document.addEventListener("click", e => {
+  const d = e.target.dataset;
+  if (d.page) show(d.page);
+  if (d.out) location.reload();
+  if (d.print) print();
+  if (d.present) {
+    const done = db.attendance[today()]?.[me.id];
+    if (done) return show("Attendance", "Today is already marked " + done + ".");
+    mark(today(), me.id, "Present"); save(); show("Attendance", "Marked present.");
+  }
+  if (d.reset) { db.users.find(u=>u.id==d.reset).pass = "demo123"; save(); show(current, "Password reset to demo123."); }
+  if (d.del && confirm("Delete this employee?")) {
+    db.users = db.users.filter(u=>u.id!=d.del);
+    Object.values(db.attendance).forEach(day => delete day[d.del]);
+    save(); show(current, "Employee deleted.");
+  }
+});
+
+// FORMS
+document.addEventListener("submit", e => {
+  const type = e.target.dataset.form;
+  if (!type) return;
+  e.preventDefault();
+  let message = "Saved.";
+  if (type === "add") {
+    const user = $("un").value.trim().toLowerCase();
+    if (db.users.some(u=>u.user===user)) return $("msg").textContent = "That username is taken.";
+    db.users.push({id:Date.now(), name:$("n").value.trim(), user, pass:"demo123", role:"employee", dept:$("dp").value.trim(), basic:Math.max(0, Number($("bs").value)), phone:""});
+  }
+  if (type === "mark") {
+    if (!$("who").value) return $("msg").textContent = "Add an employee first.";
+    mark($("dt").value, $("who").value, $("st").value);
+  }
+  if (type === "note") db.notes.unshift($("nt").value.trim());
+  if (type === "profile") me.phone = $("ph").value.trim();
+  if (type === "password") {
+    if ($("op").value !== me.pass) return $("msg").textContent = "Current password is wrong.";
+    me.pass = $("np").value; message = "Password changed.";
+  }
+  save(); show(current, message);
+});
+</script>
+</body>
+</html>
